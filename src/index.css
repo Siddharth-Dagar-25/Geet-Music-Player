@@ -1,3 +1,124 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --ink: #07080c;
+  --ember: #ff9e24;
+  --ember-soft: rgba(255, 158, 36, 0.16);
+  --glass: rgba(19, 22, 31, 0.72);
+  --line: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  color: #f4f1ea;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(255, 158, 36, 0.18), transparent 55%),
+    radial-gradient(900px 500px at 95% 5%, rgba(255, 92, 55, 0.12), transparent 50%),
+    radial-gradient(700px 400px at 50% 110%, rgba(80, 120, 255, 0.08), transparent 45%),
+    linear-gradient(180deg, #0c0e14 0%, #07080c 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 158, 36, 0.55);
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-white/10 bg-ink-800/70 backdrop-blur-xl shadow-soft;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-mist-200 transition hover:border-ember-400/40 hover:bg-ember-400/10 hover:text-ember-300;
+  }
+
+  .chip-active {
+    @apply border-ember-400/50 bg-ember-400/15 text-ember-300;
+  }
+
+  .nav-item {
+    @apply flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-mist-300 transition hover:bg-white/5 hover:text-mist-100;
+  }
+
+  .nav-item-active {
+    @apply bg-ember-400/15 text-ember-300;
+  }
+
+  .song-row {
+    @apply grid cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-white/[0.04];
+  }
+
+  .song-row-active {
+    @apply bg-ember-400/10 hover:bg-ember-400/15;
+  }
+
+  .range-ember {
+    @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/10 accent-ember-400;
+  }
+
+  .range-ember::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #ff9e24;
+    box-shadow: 0 0 0 4px rgba(255, 158, 36, 0.2);
+  }
+
+  .cover-fallback {
+    background-image:
+      linear-gradient(145deg, rgba(255, 158, 36, 0.85), rgba(214, 70, 40, 0.75)),
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.35), transparent 45%);
+  }
+}
+
+.formsapp_button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 158, 36, 0.45) !important;
+  background: linear-gradient(135deg, #ff9e24, #f07812) !important;
+  color: #120d08 !important;
+  font-family: "Outfit", sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  padding: 0.7rem 1.25rem !important;
+  box-shadow: 0 10px 30px rgba(255, 158, 36, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formsapp_button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px rgba(255, 158, 36, 0.35);
+}
